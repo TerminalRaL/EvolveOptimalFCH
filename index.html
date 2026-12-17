@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evolve Optimal — Holistic Family Coaching Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+          colors: {
+            void: '#050810'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #050810;
+      color: #f1f5f9;
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Surface */
+    .glass {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(51, 65, 85, 0.6);
+    }
+
+    .glass-strong {
+      background: rgba(9, 14, 28, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+    }
+
+    /* Splash Logo Animations */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.55; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+    .anim-spin-slow {
+      transform-origin: 100px 100px;
+      animation: spinSlow 20s linear infinite;
+    }
+    .anim-spin-rev {
+      transform-origin: 100px 100px;
+      animation: spinReverse 14s linear infinite;
+    }
+    .anim-pulse-glow {
+      transform-origin: 100px 100px;
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    /* Splash dissolve transition */
+    .splash-fade-out {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar { height: 6px; width: 6px; }
+    ::-webkit-scrollbar-track { background: #050810; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#050810] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Ambient Futuristic Background Glows -->
+  <div class="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,rgba(6,182,212,0.10),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(16,185,129,0.08),transparent_50%)]"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-950/90 px-4 py-3 text-sm font-medium text-emerald-200 shadow-2xl backdrop-blur-xl transition-all">
+    <span id="toast-msg">Saved</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. ANIMATED FUTURISTIC SPLASH SCREEN                                  -->
+  <!-- ===================================================================== -->
+  <div
+    id="splash-screen"
+    role="button"
+    tabindex="0"
+    aria-label="Enter Evolve Optimal Hub"
+    class="fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center bg-[#050810] px-6 text-center transition-all duration-700"
+  >
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.14)_0%,transparent_62%)]"></div>
+
+    <div class="relative z-10 flex flex-col items-center">
+      <!-- Animated Geometric SVG Logo -->
+      <svg
+        width="196"
+        height="196"
+        viewBox="0 0 200 200"
+        class="mb-6 drop-shadow-[0_0_30px_rgba(6,182,212,0.45)] transition-transform duration-500 hover:scale-105"
+      >
+        <defs>
+          <linearGradient id="eoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#06b6d4" />
+            <stop offset="50%" stop-color="#10b981" />
+            <stop offset="100%" stop-color="#6366f1" />
+          </linearGradient>
+          <radialGradient id="eoCore" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.9" />
+            <stop offset="60%" stop-color="#10b981" stop-opacity="0.25" />
+            <stop offset="100%" stop-color="#050810" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <circle
+          cx="100" cy="100" r="88"
+          fill="none" stroke="url(#eoGrad)" stroke-width="1.5"
+          stroke-dasharray="20 10 4 10" opacity="0.75"
+          class="anim-spin-slow"
+        />
+        <circle
+          cx="100" cy="100" r="72"
+          fill="none" stroke="#22d3ee" stroke-width="2"
+          stroke-dasharray="38 24" opacity="0.8"
+          class="anim-spin-rev"
+        />
+        <circle cx="100" cy="100" r="52" fill="url(#eoCore)" class="anim-pulse-glow" />
+        <polygon
+          points="100,40 152,70 152,130 100,160 48,130 48,70"
+          fill="#0b1120" stroke="url(#eoGrad)" stroke-width="2.5"
+        />
+        <path
+          d="M72 118 L100 84 L128 118"
+          fill="none" stroke="#22d3ee" stroke-width="5"
+          stroke-linecap="round" stroke-linejoin="round"
+        />
+        <path
+          d="M82 100 L100 76 L118 100"
+          fill="none" stroke="#10b981" stroke-width="3.5"
+          stroke-linecap="round" stroke-linejoin="round" opacity="0.9"
+        />
+        <circle cx="100" cy="128" r="5" fill="#22d3ee" class="anim-pulse-glow" />
+      </svg>
+
+      <h1 class="bg-gradient-to-r from-cyan-400 via-emerald-400 to-indigo-400 bg-clip-text text-4xl font-black tracking-[0.22em] text-transparent sm:text-5xl">
+        EVOLVE OPTIMAL
+      </h1>
+      <p class="mt-3 text-xs uppercase tracking-[0.28em] text-slate-400 sm:text-sm">
+        Holistic Family Coaching Hub
+      </p>
+
+      <div class="mt-10 inline-flex items-center gap-2 rounded-full border border-cyan-400/40 bg-cyan-500/10 px-7 py-3 text-xs font-semibold tracking-widest text-cyan-200 shadow-[0_0_25px_rgba(6,182,212,0.25)] transition hover:bg-cyan-500/20">
+        CLICK TO ENTER HUB &rarr;
+      </div>
+      <p class="mt-5 text-[11px] text-slate-500">
+        Protected by Firebase Auth &amp; Firestore Rules
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. FIREBASE AUTH LOGIN GATE (No Public Sign-Up)                       -->
+  <!-- ===================================================================== -->
+  <div id="login-screen" class="fixed inset-0 z-40 hidden items-center justify-center bg-[#050810]/95 px-4 backdrop-blur-xl">
+    <div class="glass-strong w-full max-w-md rounded-2xl p-6 shadow-2xl sm:p-8">
+      <div class="mb-6 text-center">
+        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-500/40 bg-gradient-to-br from-cyan-500/20 to-emerald-500/10">
+          <svg class="h-6 w-6 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h2 class="bg-gradient-to-r from-cyan-300 to-emerald-300 bg-clip-text text-2xl font-extrabold tracking-wider text-transparent">
+          EVOLVE OPTIMAL
+        </h2>
+        <p class="mt-1 text-xs text-slate-400">Private Family Coaching Portal</p>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div id="login-error" class="hidden rounded-lg border border-red-500/40 bg-red-950/60 px-3 py-2 text-xs text-red-200"></div>
+
+        <div>
+          <label for="login-email" class="mb-1 block text-xs font-medium text-slate-300">Email or Alias ID</label>
+          <input
+            id="login-email"
+            type="email"
+            required
+            autocomplete="username"
+            placeholder="you@example.com or johnathan@evolveoptimal.local"
+            class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+          />
+        </div>
+
+        <div>
+          <label for="login-password" class="mb-1 block text-xs font-medium text-slate-300">Password</label>
+          <input
+            id="login-password"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="••••••••"
+            class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+          />
+        </div>
+
+        <button
+          id="login-submit"
+          type="submit"
+          class="w-full rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:opacity-90"
+        >
+          Sign In to Hub
+        </button>
+      </form>
+
+      <p class="mt-4 text-center text-[11px] leading-relaxed text-slate-400">
+        Alias logins (e.g., <span class="font-mono text-cyan-300">johnathan@evolveoptimal.local</span> or <span class="font-mono text-cyan-300">david@evolveoptimal.local</span>) work seamlessly here.
+      </p>
+      <div class="mt-4 flex items-center justify-center gap-1.5 border-t border-slate-800/80 pt-3 text-[11px] text-emerald-300/90">
+        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        Protected by Firebase Auth &amp; Firestore Rules
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. MAIN APPLICATION SHELL                                             -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="relative z-10 hidden min-h-screen flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#050810]/85 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/20 to-emerald-500/10">
+            <svg class="h-5 w-5 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="bg-gradient-to-r from-cyan-300 to-emerald-300 bg-clip-text text-lg font-extrabold tracking-wider text-transparent">
+              EVOLVE OPTIMAL
+            </h1>
+            <p class="text-[11px] text-slate-400">Family Coaching Command Center</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <span
+            id="sync-badge"
+            class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-medium text-emerald-300"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            Cloud Synced
+          </span>
+          <span class="hidden md:inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1 text-[11px] text-slate-300">
+            <svg class="h-3 w-3 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            Protected by Firebase Auth &amp; Firestore Rules
+          </span>
+          <span id="user-email-label" class="hidden sm:inline text-xs text-slate-400 font-mono"></span>
+          <button
+            id="signout-btn"
+            type="button"
+            class="rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-rose-500/50 hover:text-rose-200"
+          >
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <!-- Responsive Navigation Bar -->
+      <nav class="mx-auto max-w-7xl overflow-x-auto px-4 pb-2 sm:px-6">
+        <div id="nav-tabs" class="flex min-w-max items-center gap-1.5"></div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 sm:px-6">
+      <!-- Rotating Inspiring Quote Banner -->
+      <section class="glass relative overflow-hidden rounded-2xl border-cyan-500/20 bg-gradient-to-r from-slate-900/80 via-cyan-950/30 to-slate-900/80 p-4">
+        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+          <div>
+            <p id="quote-text" class="text-sm font-medium italic text-slate-100 sm:text-base"></p>
+            <p id="quote-author" class="mt-0.5 text-xs font-semibold text-cyan-400"></p>
+          </div>
+          <div id="quote-dots" class="flex items-center gap-1.5 self-end sm:self-center"></div>
+        </div>
+      </section>
+
+      <!-- Dynamic Tab Content -->
+      <section id="tab-content" class="space-y-6"></section>
+    </main>
+
+    <footer class="border-t border-slate-800/70 py-4 text-center text-[11px] text-slate-500">
+      Evolve Optimal &bull; Holistic Personal Training &bull; Protected by Firebase Auth &amp; Firestore Rules
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FIREBASE v10.12.2 MODULAR SDK + APPLICATION LOGIC                     -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+    // Exact Firebase Config provided by Coach
+    const firebaseConfig = {
+      apiKey: "AIzaSyAeTw0D4B6GioLZ-FKuhSNYxawfgMUy5p8",
+      authDomain: "family-coaching-hub.firebaseapp.com",
+      projectId: "family-coaching-hub",
+      storageBucket: "family-coaching-hub.firebasestorage.app",
+      messagingSenderId: "537470628732",
+      appId: "1:537470628732:web:b086f7ca61b745b2aceaf9",
+      measurementId: "G-NG9LR4PX2F"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const stateDocRef = doc(db, 'coaching_hub', 'family_state');
+
+    // ---------------------------------------------------------------------
+    // Security Helper: Escape all user-entered text before rendering HTML
+    // ---------------------------------------------------------------------
+    function esc(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ---------------------------------------------------------------------
+    // Default Seed Data
+    // ---------------------------------------------------------------------
+    const QUOTES = [
+      { text: 'Discipline is the bridge between who you are today and the optimal version of yourself tomorrow.', author: 'Evolve Optimal' },
+      { text: 'Small daily deposits in strength, sleep, and nutrition compound into unstoppable momentum.', author: 'Holistic Coaching Principle' },
+      { text: 'Master the movement, own the breath, and the strength will follow.', author: 'Evolve Optimal' },
+      { text: 'Consistency beats intensity every single time. Show up, move well, recover deeply.', author: 'Family Arena Motto' },
+      { text: 'Fuel your growth with intention—every meal is a signal to build strength and sharpen your mind.', author: 'Evolve Optimal' }
+    ];
+
+    const FOUNDATIONS = [
+      {
+        title: 'Squat Pattern',
+        cues: 'Feet shoulder-width apart, toes slightly out. Brace core, sit hips back and down with heels flat, drive straight up.',
+        progression: 'Box Squat → Bodyweight Tempo Squat → Goblet Squat → Barbell Squat'
+      },
+      {
+        title: 'Hinge Pattern',
+        cues: 'Soft bend in knees. Push hips straight back while keeping a flat, neutral spine. Squeeze glutes to stand tall.',
+        progression: 'Dowel Hinge → Banded Good Morning → DB RDL → Trap Bar Deadlift'
+      },
+      {
+        title: 'Push Pattern',
+        cues: 'Stack wrists over elbows, tuck elbows ~45° from torso, keep body in a tight straight plank. Lower smoothly and press.',
+        progression: 'Wall Push-Up → Incline Push-Up → Floor Push-Up → DB Bench Press'
+      },
+      {
+        title: 'Pull Pattern',
+        cues: 'Pull shoulder blades back and down first. Drive elbows toward hips (not ears). Pause 1 second at the top squeeze.',
+        progression: 'Band Pull-Apart → Inverted Row → Chest-Supported DB Row → Pull-Up'
+      },
+      {
+        title: 'Core Stability',
+        cues: 'Brace your torso 360° like protecting against a gentle tap. Exhale ribs down over pelvis and breathe steadily.',
+        progression: 'Dead Bug → Forearm Plank → Side Plank → Pallof Press'
+      },
+      {
+        title: 'Daily Walking Cardio',
+        cues: 'Low-impact fat loss and recovery engine. Aim for brisk outdoor walks or incline treadmill steps to hit your daily target.',
+        progression: '15 min post-meal walk → 30 min brisk daily → 8k–10k+ daily steps'
+      },
+      {
+        title: 'Recovery & Sleep',
+        cues: 'Growth and fat loss happen during sleep. Adults aim for 7–8 hrs; teens (Johnathan & David) aim for 8.5–9+ hrs.',
+        progression: 'Consistent bedtime → Screens off 45 min prior → Dark, cool room'
+      },
+      {
+        title: 'Progressive Overload',
+        cues: 'Earn more weight only after reps look crisp. Add 1–2 reps, slow down the tempo, or add 2.5–5 lbs each week.',
+        progression: 'Master form → Add reps → Add load → Add a controlled set'
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      profiles: {
+        dad: {
+          id: 'dad',
+          name: 'Dad',
+          fullLabel: 'Dad (Brother)',
+          role: 'Fat Loss & Muscle Retention',
+          age: 41,
+          height: "6'3\"",
+          weight: 270,
+          targetWeight: 225,
+          calories: 2200,
+          protein: 200,
+          dailyStepsGoal: 9000,
+          goalSummary: 'Sustainable fat loss via moderate calorie deficit (~2200 kcal), 200g protein to retain muscle, joint-friendly strength foundations, and daily walking cardio.',
+          metrics: { steps: 7800, workoutStreak: 5, hydration: 6, consistencyPts: 84, workoutsCompleted: 12 },
+          plan6m: 'Months 1–2: Joint-friendly foundations (Goblet Squat, DB RDL, Incline Push-Up, DB Row) 3x/wk + 8k daily steps.\nMonths 3–4: Progressive overload + 9k daily steps, focus on protein at every meal.\nMonths 5–6: Strength & conditioning phase, 10k steps/day, loaded carries and Zone 2 incline walks.',
+          plan12m: 'Months 1–4: Consistency engine — steady 1–1.5 lb/wk loss while building strength base.\nMonths 5–8: Hypertrophy & metabolic health — protect lean mass as body fat drops.\nMonths 9–12: Peak & sustainability — transition toward maintenance calories with lifelong athletic resilience.'
+        },
+        sara: {
+          id: 'sara',
+          name: 'Sara',
+          fullLabel: 'Sara (Sister-in-Law)',
+          role: 'Recomp, Lean Strength & Mobility',
+          age: 42,
+          height: "5'1\"",
+          weight: 170,
+          targetWeight: 140,
+          calories: 1650,
+          protein: 130,
+          dailyStepsGoal: 8500,
+          goalSummary: 'Holistic fat loss & body recomposition through a moderate calorie deficit (~1650 kcal), 130g protein, lean strength training, daily walking, and joint-friendly mobility.',
+          metrics: { steps: 8100, workoutStreak: 6, hydration: 7, consistencyPts: 88, workoutsCompleted: 14 },
+          plan6m: 'Months 1–2: Mobility & lean strength base — box squats, DB RDL, band rows, glute bridges + 7.5k–8.5k daily steps.\nMonths 3–4: Recomposition & posture — gradually increase dumbbell weight + 10 min daily hip/thoracic mobility.\nMonths 5–6: Toned strength & conditioning — reverse lunges, kettlebell deadlift, carries, 9k daily steps.',
+          plan12m: 'Months 1–4: Habit & energy engine — lock in 3x/wk strength and high-protein breakfasts.\nMonths 5–8: Body recomposition block — maintain lean muscle, keep hydration 80–100 oz/day.\nMonths 9–12: Sustainable strength & vitality — transition smoothly toward maintenance calories.'
+        },
+        johnathan: {
+          id: 'johnathan',
+          name: 'Johnathan',
+          fullLabel: 'Johnathan',
+          role: 'Lean Mass Gain & Strength',
+          age: 16,
+          height: "5'10\"",
+          weight: 115,
+          targetWeight: 145,
+          calories: 2800,
+          protein: 120,
+          dailyStepsGoal: 7500,
+          goalSummary: 'Healthy lean mass gain and strength foundations via consistent calorie surplus (~2800 kcal), 120g protein, repeatable compound lifts, and 8.5–9 hrs sleep.',
+          metrics: { steps: 7200, workoutStreak: 7, hydration: 8, consistencyPts: 92, workoutsCompleted: 15 },
+          plan6m: 'Months 1–2: Foundations & calorie habit — 3 meals + 2 high-calorie snacks/day. Master Goblet Squat, RDL, Push-Up, Row, Carry.\nMonths 3–4: Progressive overload — add 2.5–5 lbs or 1–2 reps weekly on compound lifts.\nMonths 5–6: Strength & muscle density — Barbell/Trap Bar progressions, overhead press, split squats.',
+          plan12m: 'Months 1–4: Motor control & early mass — add 8–12 lbs healthy weight with crisp form.\nMonths 5–8: Hypertrophy block — build shoulders, upper back, legs, and arms.\nMonths 9–12: Athletic peak — solidify 140–145 lb target frame with balanced strength & mobility.'
+        },
+        david: {
+          id: 'david',
+          name: 'David',
+          fullLabel: 'David',
+          role: 'Lean Mass, Coordination & Foundations',
+          age: 14,
+          height: "5'6\"",
+          weight: 95,
+          targetWeight: 120,
+          calories: 2500,
+          protein: 100,
+          dailyStepsGoal: 7500,
+          goalSummary: 'Healthy adolescent growth, lean mass gain (~2500 kcal, 100g protein), bodyweight-to-light-resistance mechanics, posture, and coordination.',
+          metrics: { steps: 7900, workoutStreak: 6, hydration: 6, consistencyPts: 86, workoutsCompleted: 13 },
+          plan6m: 'Months 1–2: Bodyweight mastery & posture — tempo squats, hinge drills, wall/incline push-ups, band pull-aparts, bear crawls.\nMonths 3–4: Light resistance foundations — introduce light dumbbells while keeping form crisp.\nMonths 5–6: Coordination & progressive strength — split squats, goblet squats, inverted rows, agility hops.',
+          plan12m: 'Months 1–4: Athletic coordination base — consistent eating habits and proud posture.\nMonths 5–8: Foundational dumbbell strength — gradual load increases alongside active hobbies.\nMonths 9–12: Confident young athlete — reach healthy 115–120 lb range and prepare for intermediate lifting.'
+        }
+      },
+      journals: [
+        {
+          id: 'seed-1',
+          profileId: 'dad',
+          date: '2026-12-16',
+          mood: 4,
+          reflection: 'Hit my step goal and felt way less stiff after goblet squats.',
+          bottleneck: 'Evening snack cravings after 8 PM.'
+        },
+        {
+          id: 'seed-2',
+          profileId: 'sara',
+          date: '2026-12-16',
+          mood: 4,
+          reflection: 'Completed 10-minute morning mobility flow and hit over 8k steps.',
+          bottleneck: 'Busy workday lunches — need quick high-protein bowl ideas.'
+        },
+        {
+          id: 'seed-3',
+          profileId: 'johnathan',
+          date: '2026-12-16',
+          mood: 5,
+          reflection: 'Hit 3 clean sets of 10 push-ups and drank my post-dinner shake!',
+          bottleneck: 'Hard to eat breakfast before school.'
+        },
+        {
+          id: 'seed-4',
+          profileId: 'david',
+          date: '2026-12-16',
+          mood: 5,
+          reflection: 'Beat Dad in daily steps and nailed my Dead Bug core holds.',
+          bottleneck: 'Need reminders to drink more water during school.'
+        }
+      ]
+    };
+
+    // ---------------------------------------------------------------------
+    // App State
+    // ---------------------------------------------------------------------
+    let appState = structuredClone(DEFAULT_STATE);
+    let currentTab = 'arena'; // arena | dad | sara | johnathan | david | foundations | journal | report
+    let editModeProfileId = null;
+    let journalFilter = 'all';
+    let reportSelection = 'all';
+    let quoteIndex = 0;
+    let unsubscribeSnapshot = null;
+
+    // ---------------------------------------------------------------------
+    // UI Helpers
+    // ---------------------------------------------------------------------
+    const toastEl = document.getElementById('toast');
+    const toastMsgEl = document.getElementById('toast-msg');
+    const syncBadgeEl = document.getElementById('sync-badge');
+
+    function showToast(message) {
+      toastMsgEl.textContent = message;
+      toastEl.classList.remove('hidden');
+      toastEl.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toastEl.classList.add('hidden');
+        toastEl.classList.remove('flex');
+      }, 2800);
+    }
+
+    function setSyncStatus(status) {
+      if (status === 'saving') {
+        syncBadgeEl.className = 'inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-medium text-amber-300';
+        syncBadgeEl.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse"></span>Saving...';
+      } else if (status === 'error') {
+        syncBadgeEl.className = 'inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-[11px] font-medium text-rose-300';
+        syncBadgeEl.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span>Sync Issue';
+      } else {
+        syncBadgeEl.className = 'inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-medium text-emerald-300';
+        syncBadgeEl.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Cloud Synced';
+      }
+    }
+
+    async function persistState(toastText = 'Saved to cloud!') {
+      setSyncStatus('saving');
+      try {
+        await setDoc(stateDocRef, appState);
+        setSyncStatus('synced');
+        showToast(toastText);
+      } catch (err) {
+        console.error('Firestore save error:', err);
+        setSyncStatus('error');
+        showToast('Could not save — check Firestore rules.');
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // Rotating Quote Banner
+    // ---------------------------------------------------------------------
+    function renderQuote() {
+      const q = QUOTES[quoteIndex];
+      document.getElementById('quote-text').textContent = `"${q.text}"`;
+      document.getElementById('quote-author').textContent = `— ${q.author}`;
+      const dotsEl = document.getElementById('quote-dots');
+      dotsEl.innerHTML = QUOTES.map(
+        (_, i) =>
+          `<button data-q="${i}" aria-label="Quote ${i + 1}" class="h-1.5 rounded-full transition-all ${
+            i === quoteIndex ? 'w-5 bg-cyan-400' : 'w-1.5 bg-slate-600'
+          }"></button>`
+      ).join('');
+      dotsEl.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          quoteIndex = Number(btn.dataset.q);
+          renderQuote();
+        });
+      });
+    }
+    setInterval(() => {
+      quoteIndex = (quoteIndex + 1) % QUOTES.length;
+      renderQuote();
+    }, 8000);
+    renderQuote();
+
+    // ---------------------------------------------------------------------
+    // 1. Splash Screen Dissolve
+    // ---------------------------------------------------------------------
+    const splashEl = document.getElementById('splash-screen');
+    const loginEl = document.getElementById('login-screen');
+    const appShellEl = document.getElementById('app-shell');
+    let splashDismissed = false;
+
+    function dismissSplash() {
+      if (splashDismissed) return;
+      splashDismissed = true;
+      splashEl.classList.add('splash-fade-out');
+      setTimeout(() => {
+        splashEl.classList.add('hidden');
+        updateAuthVisibility(auth.currentUser);
+      }, 650);
+    }
+
+    splashEl.addEventListener('click', dismissSplash);
+    splashEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') dismissSplash();
+    });
+
+    // ---------------------------------------------------------------------
+    // 2. Firebase Auth State & Login / Sign Out
+    // ---------------------------------------------------------------------
+    function updateAuthVisibility(user) {
+      if (!splashDismissed) return;
+      if (user) {
+        loginEl.classList.add('hidden');
+        loginEl.classList.remove('flex');
+        appShellEl.classList.remove('hidden');
+        appShellEl.classList.add('flex');
+        document.getElementById('user-email-label').textContent = user.email || '';
+      } else {
+        appShellEl.classList.add('hidden');
+        appShellEl.classList.remove('flex');
+        loginEl.classList.remove('hidden');
+        loginEl.classList.add('flex');
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const errBox = document.getElementById('login-error');
+      const submitBtn = document.getElementById('login-submit');
+      errBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Signing in...';
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        document.getElementById('login-password').value = '';
+      } catch (err) {
+        errBox.textContent = 'Invalid email or password. Please check with Coach.';
+        errBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Sign In to Hub';
+      }
+    });
+
+    document.getElementById('signout-btn').addEventListener('click', async () => {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+      await signOut(auth);
+      showToast('Signed out securely.');
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      updateAuthVisibility(user);
+      if (user) {
+        await initFirestoreSync();
+      }
+    });
+
+    async function initFirestoreSync() {
+      setSyncStatus('saving');
+      try {
+        const snap = await getDoc(stateDocRef);
+        if (!snap.exists()) {
+          await setDoc(stateDocRef, DEFAULT_STATE);
+          appState = structuredClone(DEFAULT_STATE);
+        } else {
+          appState = mergeWithDefaults(snap.data());
+        }
+        setSyncStatus('synced');
+      } catch (err) {
+        console.error('Initial Firestore read error:', err);
+        setSyncStatus('error');
+      }
+
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      unsubscribeSnapshot = onSnapshot(
+        stateDocRef,
+        (docSnap) => {
+          if (docSnap.exists() && !editModeProfileId) {
+            appState = mergeWithDefaults(docSnap.data());
+            renderTab();
+            setSyncStatus('synced');
+          }
+        },
+        (err) => {
+          console.error('Snapshot listener error:', err);
+          setSyncStatus('error');
+        }
+      );
+
+      renderNav();
+      renderTab();
+    }
+
+    function mergeWithDefaults(remote) {
+      const merged = structuredClone(DEFAULT_STATE);
+      if (remote?.profiles) {
+        for (const key of ['dad', 'sara', 'johnathan', 'david']) {
+          if (remote.profiles[key]) {
+            merged.profiles[key] = {
+              ...merged.profiles[key],
+              ...remote.profiles[key],
+              metrics: {
+                ...merged.profiles[key].metrics,
+                ...(remote.profiles[key].metrics || {})
+              }
+            };
+          }
+        }
+      }
+      if (Array.isArray(remote?.journals)) {
+        merged.journals = remote.journals;
+      }
+      return merged;
+    }
+
+    // ---------------------------------------------------------------------
+    // Navigation Rendering
+    // ---------------------------------------------------------------------
+    const NAV_ITEMS = [
+      { id: 'arena', label: 'Family Arena' },
+      { id: 'dad', label: 'Dad' },
+      { id: 'sara', label: 'Sara' },
+      { id: 'johnathan', label: 'Johnathan' },
+      { id: 'david', label: 'David' },
+      { id: 'foundations', label: 'Foundations' },
+      { id: 'journal', label: 'Journal' },
+      { id: 'report', label: 'Coach Report' }
+    ];
+
+    function renderNav() {
+      const navEl = document.getElementById('nav-tabs');
+      navEl.innerHTML = NAV_ITEMS.map((item) => {
+        const active = item.id === currentTab;
+        return `<button data-tab="${item.id}" class="rounded-lg px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm ${
+          active
+            ? 'border border-cyan-500/40 bg-cyan-500/15 text-cyan-200 shadow-[0_0_12px_rgba(6,182,212,0.2)]'
+            : 'border border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-200'
+        }">${esc(item.label)}</button>`;
+      }).join('');
+
+      navEl.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentTab = btn.dataset.tab;
+          editModeProfileId = null;
+          renderNav();
+          renderTab();
+        });
+      });
+    }
+
+    // ---------------------------------------------------------------------
+    // Tab Router
+    // ---------------------------------------------------------------------
+    function renderTab() {
+      const container = document.getElementById('tab-content');
+      if (currentTab === 'arena') return renderArena(container);
+      if (['dad', 'sara', 'johnathan', 'david'].includes(currentTab)) {
+        return renderProfile(container, currentTab);
+      }
+      if (currentTab === 'foundations') return renderFoundations(container);
+      if (currentTab === 'journal') return renderJournal(container);
+      if (currentTab === 'report') return renderReport(container);
+    }
+
+    // ---------------------------------------------------------------------
+    // TAB: Gamified Family Arena
+    // ---------------------------------------------------------------------
+    function renderArena(container) {
+      const list = Object.values(appState.profiles).map((p) => {
+        const m = p.metrics || {};
+        const stepPct = Math.min(100, Math.round(((m.steps || 0) / (p.dailyStepsGoal || 8000)) * 100));
+        const score = Math.round(
+          (m.workoutStreak || 0) * 10 +
+          (m.hydration || 0) * 8 +
+          stepPct * 0.5 +
+          (m.consistencyPts || 0)
+        );
+        return { ...p, stepPct, score };
+      }).sort((a, b) => b.score - a.score);
+
+      const rankStyles = [
+        'from-amber-400 to-yellow-600 text-slate-950',
+        'from-slate-300 to-slate-400 text-slate-950',
+        'from-orange-400 to-amber-700 text-slate-950',
+        'from-cyan-400 to-indigo-500 text-slate-950'
+      ];
+
+      container.innerHTML = `
+        <div class="glass rounded-2xl border-emerald-500/20 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-bold text-white">Gamified Family Arena</h2>
+              <p class="text-xs text-slate-400">Fair consistency-based leaderboard — earn points for Workout Streak, Hydration, Walking Steps &amp; Consistency.</p>
+            </div>
+            <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">Live Firestore Sync</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+          ${list.map((p, idx) => {
+            const m = p.metrics || {};
+            return `
+              <div class="glass flex flex-col justify-between rounded-2xl p-5 transition hover:border-cyan-500/40">
+                <div>
+                  <div class="mb-3 flex items-start justify-between">
+                    <div>
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">${esc(p.role)}</span>
+                      <h3 class="mt-0.5 text-xl font-bold text-white">${esc(p.name)}</h3>
+                      <p class="text-xs text-slate-400">${esc(p.weight)} lbs &bull; Target ${esc(p.targetWeight)} lbs</p>
+                    </div>
+                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br text-sm font-black shadow-lg ${rankStyles[idx] || rankStyles[3]}">
+                      #${idx + 1}
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <div class="mb-1 flex justify-between text-xs">
+                      <span class="text-slate-300">Total Arena Score</span>
+                      <span class="font-bold text-emerald-300">${p.score} pts</span>
+                    </div>
+                    <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                      <div class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400" style="width:${Math.min(100, Math.round((p.score / Math.max(list[0].score, 1)) * 100))}%"></div>
+                    </div>
+                  </div>
+
+                  <div class="space-y-2 text-xs">
+                    ${quickMetricRow(p.id, 'workoutStreak', 'Workout Streak', `${m.workoutStreak || 0}d`)}
+                    ${quickMetricRow(p.id, 'hydration', 'Hydration Streak', `${m.hydration || 0}d`)}
+                    ${quickMetricRow(p.id, 'consistencyPts', 'Consistency Pts', `${m.consistencyPts || 0}`)}
+                    <div class="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/60 px-2.5 py-2">
+                      <span class="text-slate-400">Daily Steps</span>
+                      <div class="flex items-center gap-1.5">
+                        <span class="font-bold text-white">${Number(m.steps || 0).toLocaleString()}</span>
+                        <span class="text-[10px] text-emerald-300">(${p.stepPct}%)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <button data-open-profile="${p.id}" class="mt-4 w-full rounded-xl border border-cyan-500/30 bg-cyan-500/10 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/20">
+                  Open ${esc(p.name)}'s Profile &amp; Plan &rarr;
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      container.querySelectorAll('[data-open-profile]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentTab = btn.dataset.openProfile;
+          renderNav();
+          renderTab();
+        });
+      });
+
+      container.querySelectorAll('[data-delta]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.pid;
+          const field = btn.dataset.field;
+          const delta = Number(btn.dataset.delta);
+          const currentVal = Number(appState.profiles[id].metrics[field] || 0);
+          appState.profiles[id].metrics[field] = Math.max(0, currentVal + delta);
+          renderTab();
+          await persistState(`Updated ${appState.profiles[id].name}'s score!`);
+        });
+      });
+    }
+
+    function quickMetricRow(pid, field, label, displayVal) {
+      return `
+        <div class="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/60 px-2.5 py-1.5">
+          <span class="text-slate-400">${esc(label)}</span>
+          <div class="flex items-center gap-1.5">
+            <button data-pid="${pid}" data-field="${field}" data-delta="-1" class="flex h-6 w-6 items-center justify-center rounded bg-slate-800 text-slate-300 hover:bg-slate-700">-</button>
+            <span class="min-w-[2.4rem] text-center font-bold text-white">${esc(displayVal)}</span>
+            <button data-pid="${pid}" data-field="${field}" data-delta="1" class="flex h-6 w-6 items-center justify-center rounded bg-cyan-500/20 text-cyan-200 hover:bg-cyan-500/30">+</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------------------
+    // TAB: Individual Family Profile (Live Editable + 6/12-Month Plans)
+    // ---------------------------------------------------------------------
+    function renderProfile(container, profileId) {
+      const p = appState.profiles[profileId];
+      const m = p.metrics || {};
+      const isEditing = editModeProfileId === profileId;
+
+      container.innerHTML = `
+        <div class="glass rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <span class="inline-flex rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300">
+                ${esc(p.role)}
+              </span>
+              <h2 class="mt-1.5 text-2xl font-black text-white sm:text-3xl">${esc(p.fullLabel)}</h2>
+              <p class="mt-1 text-xs text-slate-400 sm:text-sm">${esc(p.goalSummary)}</p>
+            </div>
+            <div class="flex gap-2">
+              ${isEditing ? `
+                <button id="save-profile-btn" class="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400">Save Changes</button>
+                <button id="cancel-profile-btn" class="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-slate-300 hover:bg-slate-700">Cancel</button>
+              ` : `
+                <button id="edit-profile-btn" class="rounded-xl border border-cyan-500/40 bg-cyan-500/15 px-4 py-2 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/25">Edit Profile &amp; Plans</button>
+              `}
+            </div>
+          </div>
+
+          ${isEditing ? `
+            <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              ${editInput('edit-age', 'Age', p.age, 'number')}
+              ${editInput('edit-height', 'Height', p.height, 'text')}
+              ${editInput('edit-weight', 'Current Wt (lbs)', p.weight, 'number')}
+              ${editInput('edit-target', 'Target Wt (lbs)', p.targetWeight, 'number')}
+              ${editInput('edit-cal', 'Daily Calories', p.calories, 'number')}
+              ${editInput('edit-pro', 'Protein (g)', p.protein, 'number')}
+            </div>
+            <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              ${editInput('edit-steps-goal', 'Daily Steps Goal', p.dailyStepsGoal, 'number')}
+              <div>
+                <label class="mb-1 block text-[11px] text-slate-400">Goal Summary</label>
+                <input id="edit-goal" type="text" value="${esc(p.goalSummary)}" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-white focus:border-cyan-400 focus:outline-none" />
+              </div>
+            </div>
+          ` : `
+            <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              ${statCard('Age', `${p.age} yrs`, 'text-white')}
+              ${statCard('Height', p.height, 'text-white')}
+              ${statCard('Current Weight', `${p.weight} lbs`, 'text-cyan-300')}
+              ${statCard('Target Weight', `${p.targetWeight} lbs`, 'text-emerald-300')}
+              ${statCard('Daily Calories', `${Number(p.calories).toLocaleString()} kcal`, 'text-indigo-300')}
+              ${statCard('Daily Protein', `${p.protein} g`, 'text-white')}
+            </div>
+          `}
+        </div>
+
+        <!-- Daily Metric Check-In -->
+        <form id="metric-log-form" class="glass rounded-2xl p-5">
+          <h3 class="mb-3 text-sm font-bold uppercase tracking-wider text-cyan-300">Log Today's Metrics</h3>
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
+            ${editInput('log-weight', 'Weight (lbs)', p.weight, 'number')}
+            ${editInput('log-steps', 'Steps Today', m.steps || 0, 'number')}
+            ${editInput('log-workouts', 'Total Workouts', m.workoutsCompleted || 0, 'number')}
+            ${editInput('log-hydration', 'Hydration Streak', m.hydration || 0, 'number')}
+            <div class="flex items-end">
+              <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 py-2 text-xs font-bold text-slate-950 transition hover:opacity-90">
+                Save Check-In
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- 6-Month & 12-Month Editable Plans -->
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <div class="glass rounded-2xl p-5">
+            <h3 class="mb-2 text-base font-bold text-cyan-300">6-Month Structured Plan</h3>
+            ${isEditing ? `
+              <textarea id="edit-plan6" rows="7" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-xs leading-relaxed text-slate-200 focus:border-cyan-400 focus:outline-none">${esc(p.plan6m)}</textarea>
+            ` : `
+              <pre class="whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-200 sm:text-sm">${esc(p.plan6m)}</pre>
+            `}
+          </div>
+
+          <div class="glass rounded-2xl p-5">
+            <h3 class="mb-2 text-base font-bold text-emerald-300">12-Month Roadmap</h3>
+            ${isEditing ? `
+              <textarea id="edit-plan12" rows="7" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-xs leading-relaxed text-slate-200 focus:border-emerald-400 focus:outline-none">${esc(p.plan12m)}</textarea>
+            ` : `
+              <pre class="whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-200 sm:text-sm">${esc(p.plan12m)}</pre>
+            `}
+          </div>
+        </div>
+      `;
+
+      // Profile Edit Handlers
+      const editBtn = document.getElementById('edit-profile-btn');
+      if (editBtn) {
+        editBtn.addEventListener('click', () => {
+          editModeProfileId = profileId;
+          renderTab();
+        });
+      }
+      const cancelBtn = document.getElementById('cancel-profile-btn');
+      if (cancelBtn) {
+        cancelBtn.addEventListener('click', () => {
+          editModeProfileId = null;
+          renderTab();
+        });
+      }
+      const saveBtn = document.getElementById('save-profile-btn');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', async () => {
+          p.age = Number(document.getElementById('edit-age').value) || p.age;
+          p.height = document.getElementById('edit-height').value.trim() || p.height;
+          p.weight = Number(document.getElementById('edit-weight').value) || p.weight;
+          p.targetWeight = Number(document.getElementById('edit-target').value) || p.targetWeight;
+          p.calories = Number(document.getElementById('edit-cal').value) || p.calories;
+          p.protein = Number(document.getElementById('edit-pro').value) || p.protein;
+          p.dailyStepsGoal = Number(document.getElementById('edit-steps-goal').value) || p.dailyStepsGoal;
+          p.goalSummary = document.getElementById('edit-goal').value.trim() || p.goalSummary;
+          p.plan6m = document.getElementById('edit-plan6').value;
+          p.plan12m = document.getElementById('edit-plan12').value;
+          editModeProfileId = null;
+          renderTab();
+          await persistState(`${p.name}'s profile & plans saved!`);
+        });
+      }
+
+      // Daily Metric Check-In Handler
+      document.getElementById('metric-log-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        p.weight = Number(document.getElementById('log-weight').value) || p.weight;
+        p.metrics.steps = Math.max(0, Number(document.getElementById('log-steps').value) || 0);
+        p.metrics.workoutsCompleted = Math.max(0, Number(document.getElementById('log-workouts').value) || 0);
+        p.metrics.hydration = Math.max(0, Number(document.getElementById('log-hydration').value) || 0);
+        p.metrics.consistencyPts = Math.min(100, (p.metrics.consistencyPts || 0) + 1);
+        renderTab();
+        await persistState(`${p.name}'s daily check-in saved!`);
+      });
+    }
+
+    function statCard(label, value, colorClass) {
+      return `
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+          <span class="text-[11px] text-slate-400">${esc(label)}</span>
+          <div class="mt-0.5 text-lg font-bold ${colorClass}">${esc(value)}</div>
+        </div>
+      `;
+    }
+
+    function editInput(id, label, value, type) {
+      return `
+        <div>
+          <label for="${id}" class="mb-1 block text-[11px] text-slate-400">${esc(label)}</label>
+          <input id="${id}" type="${type}" step="any" value="${esc(value)}" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-white focus:border-cyan-400 focus:outline-none" />
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------------------
+    // TAB: Foundations Guide
+    // ---------------------------------------------------------------------
+    function renderFoundations(container) {
+      container.innerHTML = `
+        <div class="glass rounded-2xl border-cyan-500/20 p-5">
+          <h2 class="text-xl font-bold text-white">Exercise Foundations Guide</h2>
+          <p class="mt-1 text-xs text-slate-400 sm:text-sm">Repeatable, beginner-friendly movement cues designed for safe, lifelong strength.</p>
+        </div>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          ${FOUNDATIONS.map((f) => `
+            <div class="glass flex flex-col justify-between rounded-2xl p-5">
+              <div>
+                <h3 class="mb-2 text-base font-bold text-cyan-300">${esc(f.title)}</h3>
+                <p class="text-xs leading-relaxed text-slate-200">${esc(f.cues)}</p>
+              </div>
+              <p class="mt-4 border-t border-slate-800 pt-2.5 text-[11px] text-emerald-300/90">
+                <strong>Progression:</strong> ${esc(f.progression)}
+              </p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------------------
+    // TAB: Journal & Reflections
+    // ---------------------------------------------------------------------
+    function renderJournal(container) {
+      const filtered = journalFilter === 'all'
+        ? appState.journals
+        : appState.journals.filter((j) => j.profileId === journalFilter);
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <form id="journal-form" class="glass h-fit space-y-4 rounded-2xl p-5">
+            <h2 class="text-lg font-bold text-white">Add Journal Entry</h2>
+            <div>
+              <label class="mb-1 block text-xs text-slate-400">Family Member</label>
+              <select id="j-profile" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                <option value="dad">Dad</option>
+                <option value="sara">Sara</option>
+                <option value="johnathan">Johnathan</option>
+                <option value="david">David</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="mb-1 block text-xs text-slate-400">Date</label>
+                <input id="j-date" type="date" value="${new Date().toISOString().split('T')[0]}" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="mb-1 block text-xs text-slate-400">Mood / Energy (1–5)</label>
+                <input id="j-mood" type="number" min="1" max="5" value="4" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" />
+              </div>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-slate-400">Reflection / Win</label>
+              <textarea id="j-reflection" rows="3" required placeholder="What went well today?" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-slate-400">Bottleneck / Challenge (Optional)</label>
+              <textarea id="j-bottleneck" rows="2" placeholder="Any soreness, skipped meals, or questions for Coach?" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+            </div>
+            <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 py-2.5 text-sm font-bold text-slate-950 hover:opacity-90">
+              Save Journal Entry
+            </button>
+          </form>
+
+          <div class="space-y-4 lg:col-span-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-white">Reflections Feed</h3>
+              <div class="flex flex-wrap gap-1.5">
+                ${['all', 'dad', 'sara', 'johnathan', 'david'].map((f) => `
+                  <button data-jf="${f}" class="rounded-lg px-3 py-1 text-xs font-medium capitalize transition ${
+                    journalFilter === f
+                      ? 'border border-cyan-500/40 bg-cyan-500/20 text-cyan-200'
+                      : 'border border-slate-800 bg-slate-900 text-slate-400 hover:text-slate-200'
+                  }">${f}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            ${filtered.length === 0 ? `<div class="glass rounded-2xl p-6 text-center text-sm text-slate-400">No entries yet for this filter.</div>` : ''}
+            ${filtered.map((entry) => {
+              const pName = appState.profiles[entry.profileId]?.name || entry.profileId;
+              return `
+                <div class="glass space-y-2 rounded-2xl p-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-cyan-300">${esc(pName)}</span>
+                    <div class="flex items-center gap-3 text-xs text-slate-400">
+                      <span class="text-emerald-300 font-medium">Energy: ${esc(entry.mood)}/5</span>
+                      <span>${esc(entry.date)}</span>
+                    </div>
+                  </div>
+                  <p class="text-xs text-slate-200 sm:text-sm">${esc(entry.reflection)}</p>
+                  ${entry.bottleneck ? `<p class="text-xs text-amber-200/90"><strong>Bottleneck:</strong> ${esc(entry.bottleneck)}</p>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('[data-jf]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          journalFilter = btn.dataset.jf;
+          renderTab();
+        });
+      });
+
+      document.getElementById('journal-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const entry = {
+          id: `j-${Date.now()}`,
+          profileId: document.getElementById('j-profile').value,
+          date: document.getElementById('j-date').value,
+          mood: Math.min(5, Math.max(1, Number(document.getElementById('j-mood').value) || 3)),
+          reflection: document.getElementById('j-reflection').value.trim(),
+          bottleneck: document.getElementById('j-bottleneck').value.trim()
+        };
+        appState.journals.unshift(entry);
+        renderTab();
+        await persistState('Journal entry saved to cloud!');
+      });
+    }
+
+    // ---------------------------------------------------------------------
+    // TAB: Coach Report Generator
+    // ---------------------------------------------------------------------
+    function buildReportText(selection) {
+      const ids = selection === 'all' ? ['dad', 'sara', 'johnathan', 'david'] : [selection];
+      const dateStr = new Date().toISOString().split('T')[0];
+      const blocks = ids.map((id) => {
+        const p = appState.profiles[id];
+        const m = p.metrics || {};
+        const recent = appState.journals.filter((j) => j.profileId === id).slice(0, 2);
+        const bottlenecks = recent
+          .filter((j) => j.bottleneck)
+          .map((j) => `  - [${j.date}] ${j.bottleneck}`)
+          .join('\n') || '  - None noted';
+        return [
+          `=== ${p.fullLabel.toUpperCase()} (${p.role}) ===`,
+          `Age: ${p.age} | Height: ${p.height} | Weight: ${p.weight} lbs (Target: ${p.targetWeight} lbs)`,
+          `Daily Targets: ${p.calories} kcal | ${p.protein}g Protein | ${p.dailyStepsGoal} Steps`,
+          `Current Streak: ${m.workoutStreak || 0}d workout | ${m.hydration || 0}d hydration | ${m.steps || 0} steps today`,
+          `Recent Bottlenecks:\n${bottlenecks}`
+        ].join('\n');
+      });
+
+      return `EVOLVE OPTIMAL — PROGRESS REPORT (${dateStr})\n\n${blocks.join('\n\n')}\n\nSent via Evolve Optimal Coaching Hub.`;
+    }
+
+    function renderReport(container) {
+      const reportText = buildReportText(reportSelection);
+      container.innerHTML = `
+        <div class="glass space-y-5 rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-bold text-white">Coach Report Generator</h2>
+              <p class="mt-0.5 text-xs text-slate-400">Pulls live stats, streaks, and recent bottlenecks ready to send to Coach.</p>
+            </div>
+            <select id="report-select" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none">
+              <option value="all" ${reportSelection === 'all' ? 'selected' : ''}>Whole Family</option>
+              <option value="dad" ${reportSelection === 'dad' ? 'selected' : ''}>Dad</option>
+              <option value="sara" ${reportSelection === 'sara' ? 'selected' : ''}>Sara</option>
+              <option value="johnathan" ${reportSelection === 'johnathan' ? 'selected' : ''}>Johnathan</option>
+              <option value="david" ${reportSelection === 'david' ? 'selected' : ''}>David</option>
+            </select>
+          </div>
+
+          <pre id="report-preview" class="whitespace-pre-wrap rounded-xl border border-slate-800 bg-slate-950/90 p-4 font-mono text-xs leading-relaxed text-cyan-100 sm:text-sm">${esc(reportText)}</pre>
+
+          <div class="flex flex-wrap gap-3">
+            <button id="copy-report-btn" class="rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-400">
+              Copy Report to Clipboard
+            </button>
+            <a
+              href="mailto:?subject=${encodeURIComponent('Evolve Optimal Progress Report')}&body=${encodeURIComponent(reportText)}"
+              class="inline-flex items-center rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-5 py-2.5 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
+            >
+              Email Coach
+            </a>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('report-select').addEventListener('change', (e) => {
+        reportSelection = e.target.value;
+        renderTab();
+      });
+
+      document.getElementById('copy-report-btn').addEventListener('click', () => {
+        const text = buildReportText(reportSelection);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('Report copied to clipboard!'));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Report copied to clipboard!');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
